@@ -816,6 +816,29 @@ console.log(Object.isFrozen(stud_2))    // output : false
 console.log(Object.isSealed(stud_2))    // output : false
 console.log(Object.isExtensible(stud_2))    // output : false
 
+// ----------------------------------------------------------------------
+
+var stud_2 = [
+    { name : 'najad' , grade : 'C'}  ,
+    { name : 'arun' , grade : 'B'} ,
+    { name : 'meera' , grade : 'A'} ,
+    { name : 'anu' , grade : 'B'} ,
+    { name : 'rahul' , grade : 'A'} 
+]
+
+var reslt = Object.groupBy (stud_2 , stud_2 => stud_2.grade) 
+console.log(reslt)
+
+/* output :
+
+  C: [ { name: 'najad', grade: 'C' } ],
+  B: [ { name: 'arun', grade: 'B' }, { name: 'anu', grade: 'B' } ],
+  A: [ { name: 'meera', grade: 'A' }, { name: 'rahul', grade: 'A' } ]
+}
+
+*/
+
+// ========================================================================================
 
 
 
