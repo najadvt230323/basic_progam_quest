@@ -1,16 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM Tutorial</title>
 </head>
+
 <body>
-    
+
     <h1 id="main_heading">DOM Tutorial</h1>
+    <!-- <h1 id="main_heading_2">DOM Tutorial 2</h1> -->
+    <!-- ----------- -->
+    <p class="abc">HELLO</p>
+    <p class="abc">WELCOME</p>
+    <p class="abc">JAVA SCRIPT</p>
+    <!-- ----------- -->
+
+    <h2> sub headind 1</h2>
+    <h2> sub headind 2</h2>
+
+
 
     <script>
+        console.log()
+        var content_1 = document.getElementById("main_heading")
+        console.log(content_1)
+        console.log(content_1.title)
+        console.log(content_1.textContent)
+        console.log(content_1.innerHTML)
+        // -----------------------------------------------------------------
+        console.log()
+        var content_2 = document.getElementsByClassName("abc")
+        console.log(content_2)
+        console.log(content_2[0])
+        console.log(content_2[0].innerHTML)
+        // console.log(content_2)
+        // -----------------------------------------------------------------
+        console.log()
+        var content_3 = document.getElementsByTagName("h2")
+        console.log(content_3)
+        console.log(content_3[0])
+        console.log(content_3[0].innerHTML)
+        // -----------------------------------------------------------------
+        var content_4 = document.getElementsBy("h2")
         
+
     </script>
 </body>
+
 </html>
