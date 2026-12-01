@@ -19,6 +19,14 @@
 
     <h2> sub headind 1</h2>
     <h2> sub headind 2</h2>
+    <!-- --------------- -->
+
+    <br>
+    <h1 id='title'>DOM Tutorial </h1>
+
+    <p class="text">paragraph one</p>
+    <p class="text">paragraph two</p>
+    <p class="text">paragraph three</p>
 
 
 
@@ -43,8 +51,25 @@
         console.log(content_3[0])
         console.log(content_3[0].innerHTML)
         // -----------------------------------------------------------------
-        var content_4 = document.getElementsBy("h2")
-        
+        console.log()
+        var heading = document.querySelector("#title")
+        var paragraph = document.querySelector(".text")
+        var firstheding = document.querySelector("h1")
+
+        console.log(heading)
+        console.log(paragraph)
+        console.log(firstheding)
+        // ---------------------------------------------------------------------
+
+        console.log()
+        var heading = document.querySelectorAll("#title")
+        var paragraph = document.querySelectorAll(".text")
+        var firstheding = document.querySelectorAll("h1")
+
+        console.log(heading)
+        console.log(paragraph)
+        console.log(firstheding)
+
 
     </script>
 </body>
