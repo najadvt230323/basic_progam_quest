@@ -27,9 +27,44 @@
     <p class="text">paragraph one</p>
     <p class="text">paragraph two</p>
     <p class="text">paragraph three</p>
+    <!-- -------------------------- -->
 
+    <div>
+        <p>paragraph 1</p>
+        <section>
+            <p>paragraph 2</p>
+        </section>
+        <article>
+            <div>
+                <p>paragraph 3</p>
+            </div>
+        </article>
+        <div>
+            <p>paragraph 4</p>
+        </div>
+    </div>
+    <p>paragraph 5</p>
+    <!-- --------------------------  -->
 
+    <input type="text" id="name">
 
+    <input type="email" id="email">
+
+    <input type="text" id="city">
+
+    <input type="password" id="password">
+
+    <input type="number" id="age">
+    <!-- ---------------------------------------------------------  -->
+
+    <h1 id = 'headind_1'> WELCOME TO DOM </h1>
+
+    <!-- ----------------------------------------------------------------- -->
+
+    <button onclick="change()"> Change Color</button>
+    <button onclick="change_1()"> Change Color</button>
+
+    <!-- =================================================================================== -->
     <script>
         console.log()
         var content_1 = document.getElementById("main_heading")
@@ -69,9 +104,69 @@
         console.log(heading)
         console.log(paragraph)
         console.log(firstheding)
+        // ---------------------------------------------------------------------
+        var paragraphs = document.querySelectorAll("div p")
+        console.log(paragraphs)
 
+        paragraphs.forEach(function (item) {
+            item.style.color = 'red'
+        })
+
+        // ---------------------------------------------------------------------
+        var paragraphs = document.querySelectorAll("div > p")
+        console.log(paragraphs)
+
+        paragraphs.forEach(function (item) {
+            item.style.color = 'blue'
+        })
+        // ---------------------------------------------------------------
+        console.log()
+        var content_3 = document.getElementsByTagName("h2")
+        console.log(content_3[0])
+        console.log(content_3[0].innerHTML)
+        content_3[0].innerHTML = ' sub headind 10'
+        console.log(content_3[0].innerHTML)
+        content_3[0].innerHTML = '<u> sub headind 101 </u>'
+
+        // -----------------------------------------------------------------
+        var paragraph = document.querySelectorAll("div")
+        console.log(paragraph)
+        console.log(paragraph[0].innerHTML)
+        console.log(paragraph[0].textContent)
+
+        // ---------------------------------------------------------------------
+        var elements = document.querySelectorAll('input[type="text"]');
+        console.log(elements);
+        console.log(elements.length);
+        var elements = document.querySelectorAll('input[type="password"]');
+        console.log(elements);
+        console.log(elements.length);
+
+        // ---------------------------------------------------------------------
+    </script>
+
+    <!-- ============================================================= -->
+    <script>
+
+        var headind_1 = document.querySelector('#headind_1')
+
+        headind_1.style.color = 'red'
+        headind_1.style.backgroundcolor = 'yellow'
+        headind_1.style.fontSize = '40px'
+        headind_1.style.padding = '25px'
+        // -------------------------------------------------- 
+
+        function change() {
+            document.body.style.backgroundColor = 'lightblue' ;
+        }        
+        function change_1() {
+            document.body.style.backgroundColor = 'red' ;
+        }
+        // ----------------------------------------------------- 
+        
 
     </script>
+
 </body>
 
 </html>
