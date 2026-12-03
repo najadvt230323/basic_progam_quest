@@ -1,5 +1,11 @@
 .highlight {
     color: white;
     background-color: black;
-    padding: 15px;
+    padding: 5px;
+}
+
+.highlight_1 {
+    color: rgb(253, 1, 1);
+    background-color: black;
+    padding: 5px;
 }

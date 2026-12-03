@@ -69,6 +69,9 @@
     <!-- ----------------------------------------------------------------- -->
 
     <h1 id = 'title_1'>WELCOME</h1>
+    <button onclick="change_2()"> Change Color</button>
+    <button onclick="change_3()"> remove style</button>
+    <button onclick="change_4()"> replace Color</button>
 
     <!-- =================================================================================== -->
     <script>
@@ -169,7 +172,35 @@
             document.body.style.backgroundColor = 'red' ;
         }
         // ----------------------------------------------------- 
-        
+        function change_2() {
+        var title = document.querySelector('#title_1') ;
+        title.classList.add("highlight")
+        }
+
+        function change_3() {
+        var title = document.querySelector('#title_1') ;
+        if(title.classList.contains("highlight")){
+        title.classList.remove("highlight")
+        }
+        else if(title.classList.contains("highlight_1")){
+        title.classList.remove("highlight_1")
+        }
+
+        }
+        function change_4() {
+        var title = document.querySelector('#title_1') ;
+
+        // title.classList.replace("highlight","highlight_1")
+
+        if(title.classList.contains("highlight")){
+        title.classList.replace("highlight","highlight_1")
+        }
+        else{
+        title.classList.add("highlight_1")
+        }
+
+
+        }
 
     </script>
 
