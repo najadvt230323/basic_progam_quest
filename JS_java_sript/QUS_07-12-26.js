@@ -7,10 +7,12 @@ Part A – Beginner
 Create a small webpage with a text box for a person's name and a Show Greeting button. When clicked, display
 “Hello, [name]!” inside a paragraph. If the input is empty, display a validation message. Use value, textContent and
 addEventListener().
+
 2. Heading and theme changer
 Build a page with a heading and two buttons: Change Heading and Change Background. The first button changes
 the heading text; the second changes the page background. Use getElementById() or querySelector() and the
 style property.
+
 3. Highlight text inputs only
 Create a form containing text, email, password and number inputs. Use querySelectorAll('input[type="text"]') to
 select only text inputs and give them a light-yellow background. Do not change the other input types.

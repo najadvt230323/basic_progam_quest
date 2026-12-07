@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- 1. Personal greeting card
+Create a small webpage with a text box for a person's name and a Show Greeting button. When clicked, display
+“Hello, [name]!” inside a paragraph. If the input is empty, display a validation message. Use value, textContent and
+addEventListener(). -->
+
+    <div>
+        <input type="text" id="main_heading">
+        <button onclick="greet()"> Greeting button </button>
+        <br>
+        <h1 id='display'></h1>
+        ---------------------------------------------------------------------
+    </div>
+
+    <!-- 2. Heading and theme changer
+Build a page with a heading and two buttons: Change Heading and Change Background. The first button changes
+the heading text; the second changes the page background. Use getElementById() or querySelector() and the
+style property. -->
+
+    <div>
+        <h1 id="head_1">2. Heading and theme changer</h1>
+        <button onclick="text_1()"> heading text </button>
+        <button onclick="background_1()"> Change Background </button>
+
+    </div>
+
+
+
+
+    <script>
+        // 1.
+        console.log()
+        function greet() {
+            var content_1 = (document.getElementById("main_heading"))
+            console.log('hallo ', content_1.value)
+
+            document.getElementById('display').textContent = 'hallo ' + content_1.value
+
+        }
+
+        // 2.
+        function text_1() {
+
+            var headind_1 = document.querySelector('#head_1')
+
+            headind_1.style.color = 'red'
+            headind_1.style.backgroundcolor = 'yellow'
+            headind_1.style.fontSize = '20px'
+            headind_1.style.padding = '5px'
+        }
+        function background_1() {
+
+            var headind_1 = document.getElementById('head_1')
+            headind_1.style.backgroundcolor = 'yellow'
+            headind_1.style.fontSize = '20px'
+            headind_1.style.padding = '5px'
+        }
+
+    </script>
+
+</body>
+
+</html>
