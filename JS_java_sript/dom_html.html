@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOM Tutorial</title>
 
-    <link rel="stylesheet" href="dom_css.css" >
+    <link rel="stylesheet" href="dom_css.css">
 </head>
 
 <body>
@@ -59,7 +59,7 @@
     <input type="number" id="age">
     <!-- ---------------------------------------------------------  -->
 
-    <h1 id = 'headind_1'> WELCOME TO DOM </h1>
+    <h1 id='headind_1'> WELCOME TO DOM </h1>
 
     <!-- ----------------------------------------------------------------- -->
 
@@ -68,10 +68,20 @@
 
     <!-- ----------------------------------------------------------------- -->
 
-    <h1 id = 'title_1'>WELCOME</h1>
+    <h1 id='title_1'>WELCOME</h1>
     <button onclick="change_2()"> Change Color</button>
     <button onclick="change_3()"> remove style</button>
     <button onclick="change_4()"> replace Color</button>
+    <button onclick="change_5()"> TOGGLE Color</button>
+    <br><br><br>
+    <!-- --------------------------------------------------------------------------- -->
+
+    <button id="btn_1">click mee</button>
+    <button id="btn_2">click mee</button>
+    <button id="btn_3">click mee</button>
+    <button id="btn_4">click mee</button>
+
+    
 
     <!-- =================================================================================== -->
     <script>
@@ -166,41 +176,71 @@
         // -------------------------------------------------- 
 
         function change() {
-            document.body.style.backgroundColor = 'lightblue' ;
-        }        
+            document.body.style.backgroundColor = 'lightblue';
+        }
         function change_1() {
-            document.body.style.backgroundColor = 'red' ;
+            document.body.style.backgroundColor = 'red';
         }
         // ----------------------------------------------------- 
         function change_2() {
-        var title = document.querySelector('#title_1') ;
-        title.classList.add("highlight")
+            var title = document.querySelector('#title_1');
+            title.classList.add("highlight")
         }
 
         function change_3() {
-        var title = document.querySelector('#title_1') ;
-        if(title.classList.contains("highlight")){
-        title.classList.remove("highlight")
-        }
-        else if(title.classList.contains("highlight_1")){
-        title.classList.remove("highlight_1")
-        }
+            var title = document.querySelector('#title_1');
+            if (title.classList.contains("highlight")) {
+                title.classList.remove("highlight")
+            }
+            else if (title.classList.contains("highlight_1")) {
+                title.classList.remove("highlight_1")
+            }
 
         }
         function change_4() {
-        var title = document.querySelector('#title_1') ;
+            var title = document.querySelector('#title_1');
 
-        // title.classList.replace("highlight","highlight_1")
+            // title.classList.replace("highlight","highlight_1")
 
-        if(title.classList.contains("highlight")){
-        title.classList.replace("highlight","highlight_1")
+            if (title.classList.contains("highlight")) {
+                title.classList.replace("highlight", "highlight_1")
+            }
+            else {
+                title.classList.add("highlight_1")
+            }
         }
-        else{
-        title.classList.add("highlight_1")
+        function change_5() {
+            var head = document.querySelector("#title_1")
+            head.classList.toggle('highlight_2')
+
         }
+        // --------------------------------------------------------------
+
+        // var btn_1 = document.getElementById('btn_1')
+
+        // btn_1.addEventListener('click', function () {
+        //     alert('hello students sigle click')
+        // })
+        var btn_2 = document.getElementById('btn_2')
+
+        btn_2.addEventListener('dblclick', function () {
+            alert('hello students dabble click')
+        })
+        var btn_3 = document.getElementById('btn_3')
+
+        btn_3.addEventListener('mouseover', function () {
+            alert('hello students mouse over')
+        })
+        var btn_4 = document.getElementById('btn_4')
+
+        btn_4.addEventListener('mouseout', function () {
+            alert('hello students mouseout')
+        })
 
 
-        }
+
+
+
 
     </script>
 
