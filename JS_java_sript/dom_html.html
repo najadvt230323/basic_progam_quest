@@ -76,13 +76,54 @@
     <br><br><br>
     <!-- --------------------------------------------------------------------------- -->
 
-    <button id="btn_1">click mee</button>
-    <button id="btn_2">click mee</button>
-    <button id="btn_3">click mee</button>
-    <button id="btn_4">click mee</button>
+    <button id="btn_1">CLICK</button>
+    <button id="btn_2">DOBBLE CLICK</button>
+    <button id="btn_3">MOUSE OVER</button>
+    <button id="btn_4">MOUSE OUT</button>
+    <button id="btn_5">MOUSE DOWN</button>
+    <button id="btn_6">MOUSE UP</button>
+    <br><br><br>
+    <div id="btn_7"> najad
+        <h3>move mouse here</h3>
+        <button>simple but</button>
+    </div> <br><br><br>
+    <!-- ---------------------------- -->
+    <div>
+        <div id="btn_8" style="background-color: aqua;"> najad
+            <h3>move mouse here</h3>
+            <button>simple but</button>
+        </div>
+        <p id="btn_9"></p>
+    </div> <br><br><br>
+    <!-- ---------------------------- -->
+    <input type="text" id='btn_10' placeholder="name">
+    <!-- <input type="text" id='btn_11'> -->
+    <p id="btn_11" style="background-color: aqua;"></p><br>
+    <p id="btn_12" style="background-color: aqua;"></p>
+    <br><br>
+    <div style="border: solid; border-color: black; border-radius: 5px; padding: 20px ;">
+        <form id="registerForm">
+            <input type="text" id="name" placeholder="Enter name">
 
-    
+            <input type="email" id="email" placeholder="Enter email">
 
+            <button type="submit">Register</button>
+            <p id="btn_13" style="background-color: aqua;"></p>
+
+        </form>
+    </div>
+    <br><br>
+
+    <div style="border: solid; border-color: black;border-radius: 20px;padding: 20px;width: 200px;margin: 10px;">
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="Python">Python Full Stack</option>
+            <option value="Java">Java Full Stack</option>
+            <option value="Data">Data Analytics</option>
+        </select><br>
+
+        <p id="result"></p>
+    </div>
     <!-- =================================================================================== -->
     <script>
         console.log()
@@ -216,11 +257,11 @@
         }
         // --------------------------------------------------------------
 
-        // var btn_1 = document.getElementById('btn_1')
+        var btn_1 = document.getElementById('btn_1')
 
-        // btn_1.addEventListener('click', function () {
-        //     alert('hello students sigle click')
-        // })
+        btn_1.addEventListener('click', function () {
+            alert('hello students sigle click')
+        })
         var btn_2 = document.getElementById('btn_2')
 
         btn_2.addEventListener('dblclick', function () {
@@ -236,11 +277,85 @@
         btn_4.addEventListener('mouseout', function () {
             alert('hello students mouseout')
         })
+        var btn_5 = document.getElementById('btn_5')
+
+        btn_5.addEventListener('mousedown', function () {
+            alert('hello students mousedown')
+        })
+        var btn_6 = document.getElementById('btn_6')
+
+        btn_6.addEventListener('mouseup', function () {
+            alert('hello students mouseup')
+        })
+        var btn_7 = document.getElementById('btn_7')
+
+        btn_7.addEventListener('mouseover', function () {
+            alert('hello students mouse over')
+        })
+        var btn_8 = document.getElementById('btn_8')
+        var btn_9 = document.getElementById('btn_9')
+
+        btn_8.addEventListener('mouseover', function () {
+            // alert('hello students mouse over')
+            btn_9.textContent =
+                'X : ' + event.clientX + 'Y : ' + event.clientY
+
+        })
+
+        // ----------------------------- 
+        var btn_10 = document.getElementById('btn_10')
+        var btn_11 = document.getElementById('btn_11')
+        var btn_12 = document.getElementById('btn_12')
+
+        btn_10.addEventListener('keydown', function () {
+            btn_11.textContent =
+                'KEY DOWN'
+        })
+
+        btn_10.addEventListener('keyup', function () {
+            btn_11.textContent =
+                'KEY UP'
+        })
+        btn_10.addEventListener('keydown', function () {
+            btn_12.textContent =
+                'You pressed : ' + event.key
+        })
+        // -----------------------------------
 
 
+    </script>
 
+    <!-- --------------------------------------------------------------------------- -->
+    <script>
 
+        // FORM SUBMISSION
+        // -------------------
+        const form = document.getElementById("registerForm");
+        var btn_13 = document.getElementById('btn_13')
+        form.addEventListener("submit", function (event) {
 
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            console.log("Name:", name);
+            console.log("Email:", email);
+
+            btn_13.textContent = "Registration successful!"
+
+        });
+
+        // ---------------------------------------
+
+        const course = document.getElementById("course");
+
+        course.addEventListener("change", function () {
+
+            document.getElementById("result").textContent =
+                "Selected Course: " + course.value;
+
+        });
 
     </script>
 
