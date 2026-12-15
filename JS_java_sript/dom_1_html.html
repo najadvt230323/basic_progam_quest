@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Search</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px 28px;
+        }
+
+        .container {
+            width: 100%;
+            border: 1px solid #303030;
+            border-radius: 18px;
+            padding: 24px 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            height: 60px;
+            padding: 0 25px;
+            font-size: 19px;
+            color: white;
+            background-color: #000;
+            border: 2px solid #303030;
+            border-radius: 35px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #555;
+        }
+
+        h3 {
+            font-size: 21px;
+            margin-top: 22px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: 19px;
+            padding: 10px 0;
+            border-bottom: 1px solid #252525;
+        }
+
+        #noResult {
+            color: #ff5555;
+            margin-top: 12px;
+            font-size: 17px;
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Product Search</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+        >
+
+        <h3>Matching products</h3>
+
+        <ul id="productList">
+            <li>Laptop</li>
+            <li>Mobile Phone</li>
+            <li>Keyboard</li>
+            <li>Mouse</li>
+            <li>Monitor</li>
+            <li>Headphones</li>
+        </ul>
+
+        <p id="noResult">No products found!</p>
+
+    </div>
+
+
+    <script>
+
+        // Get HTML elements
+        const search = document.getElementById("search");
+        const productList = document.getElementById("productList");
+        const noResult = document.getElementById("noResult");
+
+        // Get all products
+        const products = productList.getElementsByTagName("li");
+
+        // Add input event listener
+        search.addEventListener("input", function() {
+
+            // Get entered search value
+            const searchValue = search.value.toLowerCase();
+
+            let count = 0;
+
+            // Loop through all products
+            for (let i = 0; i < products.length; i++) {
+
+                const productName = products[i].textContent.toLowerCase();
+
+                // Check whether product matches
+                if (productName.includes(searchValue)) {
+
+                    products[i].style.display = "block";
+                    count++;
+
+                } else {
+
+                    products[i].style.display = "none";
+
+                }
+
+            }
+
+            // Display message if no products found
+            if (count === 0) {
+                noResult.style.display = "block";
+            } else {
+                noResult.style.display = "none";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

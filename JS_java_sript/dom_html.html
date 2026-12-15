@@ -124,6 +124,15 @@
 
         <p id="result"></p>
     </div>
+
+    <!-- --------------------------------------------------------------------------- -->
+
+    <div>
+        <input type="text" id="search" placeholder="Search products">
+
+        <p id="result_1"></p>
+    </div>
+
     <!-- =================================================================================== -->
     <script>
         console.log()
@@ -348,7 +357,7 @@
 
         // ---------------------------------------
 
-        const course = document.getElementById("course");
+        var course = document.getElementById("course");
 
         course.addEventListener("change", function () {
 
@@ -357,8 +366,20 @@
 
         });
 
+        // --------------------------------------
+        var search = document.getElementById("search");
+
+        search.addEventListener("input", function () {
+
+            document.getElementById("result_1").textContent =
+                "Searching for: " + search.value;
+
+        });
+
     </script>
 
 </body>
 
 </html>
+
+
