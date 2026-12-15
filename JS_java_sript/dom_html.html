@@ -124,7 +124,7 @@
 
         <p id="result"></p>
     </div>
-
+    <br><br>
     <!-- --------------------------------------------------------------------------- -->
 
     <div>
@@ -132,6 +132,38 @@
 
         <p id="result_1"></p>
     </div>
+    <br><br>
+    <!-- --------------------------------------------------------------------------- -->
+    <div>
+        <input type="text" id="username" placeholder="Enter username">
+    </div>
+    <br><br>
+    <!-- --------------------------------------------------------------------------- -->
+    <div>
+        <input type="text" id="email_1" placeholder="Enter email">
+
+        <p id="message_1"></p>
+    </div>
+    <br><br>
+    <!-- --------------------------------------------------------------------------- -->
+
+    <div>
+        <form id="applicationForm">
+
+            <input type="text" placeholder="Student name">
+
+            <input type="email" placeholder="Email">
+
+            <button type="submit">Submit</button>
+
+            <button type="reset">Reset</button>
+
+        </form>
+
+    </div>
+    <!-- --------------------------------------------------------------------------- -->
+    <!-- --------------------------------------------------------------------------- -->
+    <!-- --------------------------------------------------------------------------- -->
 
     <!-- =================================================================================== -->
     <script>
@@ -376,10 +408,60 @@
 
         });
 
+        // --------------------------------------
+
+        const username = document.getElementById("username");
+
+        username.addEventListener("focus", function () {
+
+            username.style.border = "5px solid green";
+            username.style.background = 'red'
+            username.style.borderRadius = "20px";
+            username.style.padding = "10px";
+            username.style.width = "150px";
+            username.style.height = "50px";
+
+            console.log("Username field selected");
+
+        });
+
+        // ---------------------------------------
+
+        const email = document.getElementById("email_1");
+        const message = document.getElementById("message_1");
+
+        email.addEventListener("blur", function () {
+
+            if (email.value.includes("@")) {
+
+                message.textContent = "Valid email";
+
+            } else {
+
+                message.textContent = "Invalid email";
+
+            }
+
+        });
+
+        // -------------------------------------
+
+
+        const form_1 = document.getElementById("applicationForm");
+
+        form_1.addEventListener("reset", function () {
+
+            console.log("Form is being reset!");
+
+        });
+
     </script>
 
 </body>
 
 </html>
+
+
+
 
 
