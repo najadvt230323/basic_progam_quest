@@ -23,7 +23,7 @@ console.log(typeof c)
 
 // ====================== DATA TYPES =========================
 
-let age = 25;
+var age = 25;
 console.log(typeof age);
 
 let weight = 35.8;
@@ -840,15 +840,29 @@ console.log(reslt)
 
 // ========================================================================================
 
+var a =["najad" , "aju" , "richu" , "shahal"]
+
+var [b,d,e,f,g] = a
+
+console.log(b)
+console.log(d)
+console.log(e)
+console.log(f)
+console.log(g)
+
+// ----------------------------------------------------
 
 
+var name_3 = {name : 'najad' , age : 27 , course : 'python'} ;
 
+var {name,age,course} = name_3
 
-
-
-
-
-
+console.log()
+console.log(name)
+console.log(age)
+console.log(course)
+// console.log(f)
+// console.log(g)
 
 
 
