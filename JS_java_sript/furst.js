@@ -349,7 +349,7 @@ console.log(name_4.charAt(20))
 
 console.log()
 console.log(name_4[0, 5])
-console.log(name_4.substring(0,5))
+console.log(name_4.substring(0, 5))
 console.log(name_4.slice(5, 9))
 console.log(name_4.slice(4))
 
@@ -379,16 +379,16 @@ console.log()
 console.log(name_4.toUpperCase())
 console.log(name_4.toLowerCase())
 
-var name_5 ="    najad     "
+var name_5 = "    najad     "
 console.log(name_5.trim())
 console.log(name_5.trimStart())
 console.log(name_5.trimEnd())
 
-var name_6 ="*******najad vt*********"
+var name_6 = "*******najad vt*********"
 console.log(name_6.trim("*"))   // not working
 
 
-var name_7 ="najad vt"
+var name_7 = "najad vt"
 console.log(name_7.charAt(0))
 console.log(name_7.charAt(20)) // not working
 console.log(name_7.charAt(-2)) // not working
@@ -397,11 +397,11 @@ console.log(name_7.at(0))
 console.log(name_7.at(20)) // output : undefined
 console.log(name_7.at(-2))
 
-console.log(name_7.substring(0,5))    // output : najad
-console.log(name_7.substring(5,0))    // output : najad
+console.log(name_7.substring(0, 5))    // output : najad
+console.log(name_7.substring(5, 0))    // output : najad
 console.log(name_7.substring(-3))     // output : najad vt
-console.log(name_4.substring(-4,-1))  // not working
-console.log(name_7.substring(-3,5))   // output : najad
+console.log(name_4.substring(-4, -1))  // not working
+console.log(name_7.substring(-3, 5))   // output : najad
 
 console.log(name_7.includes('naj'))    // output : true
 console.log(name_7.includes('NAJ'))    // output : false
@@ -443,10 +443,10 @@ var firstName = "Sreeraj";
 var lastName = "M R";
 console.log(firstName.concat(" ", lastName)) // output : Sreeraj M R
 console.log(`Welcome ${firstName}`);  // output : Welcome Sreeraj
- 
+
 var text_2 = "Hello ";
 console.log(text_2.repeat(3)); // output :  Hello Hello Hello 
-console.log(text_2*3); // output :  NaN
+console.log(text_2 * 3); // output :  NaN
 
 var number = "5";
 console.log(number.padStart(3, "0"));  // output : 005
@@ -460,7 +460,7 @@ console.log(text_3.charCodeAt(1)); // output :66
 
 // ============= ARRY Basics =============
 
-var fruits = ['apple','orange','mango']
+var fruits = ['apple', 'orange', 'mango']
 
 console.log(fruits[1])      // output : orange
 console.log(fruits.at(0))   // output : apple
@@ -468,7 +468,7 @@ console.log(fruits.at(-1))  // output : mango
 
 fruits.push("bannana")
 console.log(fruits)      // output : [ 'apple', 'orange', 'mango', 'bannana' ]
-fruits.push("bannana",'kivi')
+fruits.push("bannana", 'kivi')
 console.log(fruits)      // output : [ 'apple', 'orange', 'mango', 'bannana', 'bannana', 'kivi' ]
 
 fruits.pop()
@@ -478,7 +478,7 @@ console.log(fruits)      // output : [ 'apple', 'orange', 'mango', 'bannana' ]
 
 fruits.unshift("bannana")
 console.log(fruits)      // output : [ 'bannana', 'apple', 'orange', 'mango', 'bannana' ]
-fruits.unshift("bannana",'kivi')
+fruits.unshift("bannana", 'kivi')
 console.log(fruits)      // output : ["bannana",'kivi', 'bannana', 'apple', 'orange', 'mango', 'bannana' ]
 
 fruits.shift()
@@ -494,17 +494,17 @@ console.log(fruits.indexOf('kivi'))       // output : -1
 console.log(fruits.lastIndexOf('bannana'))      // output : 4
 console.log(fruits.lastIndexOf('kivi'))       // output : -1
 
-console.log(fruits.find(a => a=='bannana'))    // output : bannana
-console.log(fruits.find(a => a.length<=5))     // output : apple
+console.log(fruits.find(a => a == 'bannana'))    // output : bannana
+console.log(fruits.find(a => a.length <= 5))     // output : apple
 
-console.log(fruits.findLast(a => a=='bannana'))    // output : bannana
-console.log(fruits.findLast(a => a.length<=5))     // output : mango
+console.log(fruits.findLast(a => a == 'bannana'))    // output : bannana
+console.log(fruits.findLast(a => a.length <= 5))     // output : mango
 
-console.log(fruits.findIndex(a => a=='bannana'))    // output : 0
-console.log(fruits.findIndex(a => a.length<=5))     // output : 1
+console.log(fruits.findIndex(a => a == 'bannana'))    // output : 0
+console.log(fruits.findIndex(a => a.length <= 5))     // output : 1
 
-console.log(fruits.findLastIndex(a => a=='bannana'))    // output : 4
-console.log(fruits.findLastIndex(a => a.length<=5))     // output : 3
+console.log(fruits.findLastIndex(a => a == 'bannana'))    // output : 4
+console.log(fruits.findLastIndex(a => a.length <= 5))     // output : 3
 
 
 console.log(fruits.slice(1, 3))     // output : [ 'apple', 'orange' ]
@@ -514,47 +514,47 @@ console.log(fruits.slice(-2))        // output : [ 'mango', 'bannana' ]
 // -------------------------------------------------------------------------------------
 
 console.log()
-var fruits = ['apple','orange','mango','grapes']
+var fruits = ['apple', 'orange', 'mango', 'grapes']
 console.log(fruits)                 // output : [ 'apple', 'orange', 'mango', 'grapes' ]
 
-console.log(fruits.splice(1,2))   // output : [ 'orange', 'mango' ]    ==> delet elments
+console.log(fruits.splice(1, 2))   // output : [ 'orange', 'mango' ]    ==> delet elments
 console.log(fruits)               // output : [ 'apple', 'grapes' ]
-console.log(fruits.splice(1,1,'kivi'))   // output : [ 'kivi' ]  ==> replace
+console.log(fruits.splice(1, 1, 'kivi'))   // output : [ 'kivi' ]  ==> replace
 console.log(fruits)   // output : [ 'apple', 'kivi' ]  
-console.log(fruits.splice(1,0,'mango','orange'))   // output : []  ==> add 
+console.log(fruits.splice(1, 0, 'mango', 'orange'))   // output : []  ==> add 
 console.log(fruits)   // output : [ 'apple', 'mango', 'orange', 'kivi' ]
 // -------------------------------------------------------------------------------------------
 
 console.log()
-var fruits = ['apple','orange','mango','grapes']
+var fruits = ['apple', 'orange', 'mango', 'grapes']
 console.log(fruits)                 // output : [ 'apple', 'orange', 'mango', 'grapes' ]
 
-console.log(fruits.toSpliced(1,2))                    // output : [ 'apple', 'grapes' ]    ==> delet elments
-console.log(fruits.toSpliced(1,1,'kivi'))             // output : [ 'apple', 'kivi', 'mango', 'grapes' ]  ==> replace
-console.log(fruits.toSpliced(1,0,'mango','orange'))   // output : [ 'apple', 'mango', 'orange', 'orange', 'mango', 'grapes' ]  ==> add 
+console.log(fruits.toSpliced(1, 2))                    // output : [ 'apple', 'grapes' ]    ==> delet elments
+console.log(fruits.toSpliced(1, 1, 'kivi'))             // output : [ 'apple', 'kivi', 'mango', 'grapes' ]  ==> replace
+console.log(fruits.toSpliced(1, 0, 'mango', 'orange'))   // output : [ 'apple', 'mango', 'orange', 'orange', 'mango', 'grapes' ]  ==> add 
 
 // --------------------------------------------------------------------------------------------
 
-var number = [1,2,3,4,5]
+var number = [1, 2, 3, 4, 5]
 
-var reslt_1 = number.map(num => num*2)
-var reslt_2 = number.map(num => num>2)
+var reslt_1 = number.map(num => num * 2)
+var reslt_2 = number.map(num => num > 2)
 console.log(reslt_1)  // output : [ 2, 4, 6, 8, 10 ]
 console.log(reslt_2)  // output : [ false, false, true, true, true ]
 
-var reslt_3 = number.filter(num => num>2)
+var reslt_3 = number.filter(num => num > 2)
 console.log(reslt_3)  // output : [ 3, 4, 5 ]
 
-var reslt_4 = number.reduce((sum , num) => { return sum + num} ,0)
+var reslt_4 = number.reduce((sum, num) => { return sum + num }, 0)
 console.log(reslt_4)  // output : 15
-var reslt_4 = number.reduce((sum , num) => { return sum + num} ,5)
+var reslt_4 = number.reduce((sum, num) => { return sum + num }, 5)
 console.log(reslt_4)  // output : 20
 
 // ----------------------------------------------------------------------------------------
 
-var marks = [60,50,80,90]
-var marks_1 = [40,50,80,90]
-var marks_2 = [40,30,35]
+var marks = [60, 50, 80, 90]
+var marks_1 = [40, 50, 80, 90]
+var marks_2 = [40, 30, 35]
 console.log(marks.every(a => a >= 50))  // output : true
 console.log(marks_1.every(a => a >= 50))  // output : false
 console.log(marks_2.every(a => a >= 50))  // output : false
@@ -565,21 +565,21 @@ console.log(marks_2.some(a => a >= 50))  // output : false
 
 // ------------------------------------------------------------------------------------------
 
-var fruits = ['apple','orange','mango','grapes']
+var fruits = ['apple', 'orange', 'mango', 'grapes']
 fruits.sort()
 console.log(fruits)   // output : [ 'apple', 'grapes', 'mango', 'orange' ]
 
-var number = [10,100,101,25,20,200]
+var number = [10, 100, 101, 25, 20, 200]
 number.sort()
 console.log(number)   // output : [ 10, 100, 101, 20, 200, 25 ]
 
-number.sort((a,b) => a-b)
+number.sort((a, b) => a - b)
 console.log(number)    // output : [ 10, 20, 25, 100, 101, 200 ]
-number.sort((a,b) => b-a)
+number.sort((a, b) => b - a)
 console.log(number)    // output : [ 200, 101, 100, 25, 20, 10 ]
 
-console.log(number.toSorted((a,b) => a-b))  // output : [ 10, 20, 25, 100, 101, 200 ]
-console.log(number.toSorted((a,b) => b-a))  // output : [ 200, 101, 100, 25, 20, 10 ]
+console.log(number.toSorted((a, b) => a - b))  // output : [ 10, 20, 25, 100, 101, 200 ]
+console.log(number.toSorted((a, b) => b - a))  // output : [ 200, 101, 100, 25, 20, 10 ]
 
 // --------------------------------------------------------------------------
 
@@ -590,8 +590,8 @@ console.log(number.toReversed())  // output : [ 200, 101, 100, 25, 20, 10 ]
 
 // ======================================================================================
 console.log()
-var boys = ['najad' , 'aju' , 'shabin']
-var girls = ['reha' , 'lala' , 'fida']
+var boys = ['najad', 'aju', 'shabin']
+var girls = ['reha', 'lala', 'fida']
 
 console.log(boys.concat(girls)) // output : [ 'najad', 'aju', 'shabin', 'reha', 'lala', 'fida' ]
 console.log(girls.concat(boys)) // output : [ 'reha', 'lala', 'fida', 'najad', 'aju', 'shabin' ]
@@ -603,9 +603,9 @@ console.log(boys.join(" = "))  // output : najad = aju = shabin
 // -----------------------------------------------------------------
 
 console.log()
-var a = [1,[2,3],4,[5,6]]
-var b = [1,[2,3],4,[[5,6]],[[[7,8]]]]
-var d = [1,[2,3],4,[[5,6]],[[[7,8]]],[[[[[[[[9,10,[[[[[[11,12,]]]]]]]]]]]]]]]
+var a = [1, [2, 3], 4, [5, 6]]
+var b = [1, [2, 3], 4, [[5, 6]], [[[7, 8]]]]
+var d = [1, [2, 3], 4, [[5, 6]], [[[7, 8]]], [[[[[[[[9, 10, [[[[[[11, 12,]]]]]]]]]]]]]]]
 console.log(a.flat())  // output : [ 1, 2, 3, 4, 5, 6 ]
 console.log(b.flat())  // output : [ 1, 2, 3, 4, [ 5, 6 ], [ [ 7, 8 ] ] ]
 console.log(b.flat(2))  // output : [ 1, 2, 3, 4, 5, 6, [ 7, 8 ] ]
@@ -615,67 +615,67 @@ console.log(d.flat(Infinity))  // output : [1,  2, 3, 4,  5,6,  7, 8, 9, 10,11, 
 
 // -------------------------------------------------------------------------------------------------
 console.log()
-var number = [1,2,3,4,5]
+var number = [1, 2, 3, 4, 5]
 
-var reslt_1 = number.map(num => num*2)
-var reslt_2 = number.map(num => num>2)
+var reslt_1 = number.map(num => num * 2)
+var reslt_2 = number.map(num => num > 2)
 console.log(reslt_1)  // output : [ 2, 4, 6, 8, 10 ]
 console.log(reslt_2)  // output : [ false, false, true, true, true ]
 
-var reslt_3 = number.flatMap(num => num*2)       
-var reslt_4 = number.flatMap(num =>[num, num*2]) 
+var reslt_3 = number.flatMap(num => num * 2)
+var reslt_4 = number.flatMap(num => [num, num * 2])
 console.log(reslt_3)  // output : [ 2, 4, 6, 8, 10 ]
 console.log(reslt_4)  // output : [1, 2, 2, 4, 3, 6, 4, 8, 5, 10]
 
-var a = [1,2,3,4,5]
+var a = [1, 2, 3, 4, 5]
 a.fill('aju')
 console.log(a)   // output : [ 1, 100, 100, 4, 5 ]
 
-var a = [1,2,3,4,5,6,7]
-a.fill(100,1,4)
+var a = [1, 2, 3, 4, 5, 6, 7]
+a.fill(100, 1, 4)
 console.log(a)   // output : [   1, 100, 100, 100,  5,   6,   7]
 // --------------------------------------------------------------------------
 console.log()
-var a = [1,2,3,4,5,6,7]
+var a = [1, 2, 3, 4, 5, 6, 7]
 console.log(a)   // output : [ 1, 2, 3, 4, 5, 6, 7 ]
-a.copyWithin(0,5)
+a.copyWithin(0, 5)
 
 console.log(a) // output : [ 6, 7, 3, 4, 5, 6, 7 ]
 // ----------------------
 console.log()
-var a = [1,2,3,4,5,6,7]
+var a = [1, 2, 3, 4, 5, 6, 7]
 console.log(a)   // output : [ 1, 2, 3, 4, 5, 6, 7 ]
-a.copyWithin(0,5,6)
+a.copyWithin(0, 5, 6)
 
 console.log(a)   // output : [ 6, 2, 3, 4, 5, 6, 7]
 
 // ------------------------------------------------------------------
 
 console.log()
-console.log(Array.isArray([1,2,3]))   // output : true
+console.log(Array.isArray([1, 2, 3]))   // output : true
 console.log(Array.isArray('[1,2,3]'))   // output : true
 console.log(Array.isArray('hello'))   // output : false
 console.log(Array.isArray(10))        // output : false
-console.log(Array.isArray({name_1 : "Arun"}))   // output : false
+console.log(Array.isArray({ name_1: "Arun" }))   // output : false
 
 // -----------------------------------------------------------------
 console.log()
-var a = 'HELLO' 
-var b = '12345' 
-var d = 12345 
+var a = 'HELLO'
+var b = '12345'
+var d = 12345
 console.log(Array.from(a))   // output : [ 'H', 'E', 'L', 'L', 'O' ]
 console.log(Array.from(b))   // output : [ '1', '2', '3', '4', '5' ]
-console.log(Array.from(b,Number))   // output : [ 'H', 'E', 'L', 'L', 'O' ]
+console.log(Array.from(b, Number))   // output : [ 'H', 'E', 'L', 'L', 'O' ]
 console.log(Array.from(d))   // output : []
-console.log(Array.from(d,String))   // output : []
+console.log(Array.from(d, String))   // output : []
 console.log(Array.from(d.toString()))   // output : [ '1', '2', '3', '4', '5' ]
 
 // ------------------------------------------------------------
 console.log()
-var fruits = ['apple' , 'orange' , 'mango' , 'kivi']
+var fruits = ['apple', 'orange', 'mango', 'kivi']
 
-var reslt_1 = fruits.with(1 , 'banana')
-var reslt_2 = fruits.with(1 , 'banana' , 3 , 'annar')
+var reslt_1 = fruits.with(1, 'banana')
+var reslt_2 = fruits.with(1, 'banana', 3, 'annar')
 
 console.log(reslt_1)    // output : [ 'apple', 'banana', 'mango', 'kivi' ]
 console.log(reslt_2)    // output : [ 'apple', 'banana', 'mango', 'kivi' ]   not allow multtiple valu
@@ -683,14 +683,14 @@ console.log(reslt_2)    // output : [ 'apple', 'banana', 'mango', 'kivi' ]   not
 // ================================================================================================
 // ====== OBJECT=========
 console.log()
-var stud_1 = { name : 'arun' , age : 22 , course : 'Python full stack' , mark : 85} ;
+var stud_1 = { name: 'arun', age: 22, course: 'Python full stack', mark: 85 };
 
 console.log(stud_1)    // output : { namae : 'arun' , age : 22 , course : 'Python full stack' , mark : 85} 
 console.log(stud_1.name)  // output : arun
 console.log(stud_1.age)   // output : 22
 
-stud_1.email = 'arun.gmail.com' 
-stud_1.age = 25 
+stud_1.email = 'arun.gmail.com'
+stud_1.age = 25
 console.log(stud_1)    // output : { name : 'arun' , age : 25 , course : 'Python full stack' , mark : 85 ,  email: 'arun.gmail.com'}
 
 // -------------------------------------------------------------------------------------
@@ -704,29 +704,29 @@ a = Object.entries(stud_1)
 console.log()
 console.log(a) // output : [ [ 'name', 'arun' ], [ 'age', 25 ], [ 'course', 'Python full stack' ], [ 'mark', 85 ], [ 'email', 'arun.gmail.com' ] ]
 console.log(Object.fromEntries(a))  // output : { name : 'arun' , age : 25 , course : 'Python full stack' , mark : 85 ,  email: 'arun.gmail.com'}
- 
-// -------------------------------------------------------------------------------------
-var stud_1 = { name : 'arun' , age : 22 }
-var details = { course : 'python' , mark : 85 }
-var details_1 = { course : 'python' , mark : 85  , name : 'najad'}
 
-var adding = Object.assign(stud_1,details)
+// -------------------------------------------------------------------------------------
+var stud_1 = { name: 'arun', age: 22 }
+var details = { course: 'python', mark: 85 }
+var details_1 = { course: 'python', mark: 85, name: 'najad' }
+
+var adding = Object.assign(stud_1, details)
 console.log(adding)     // output : { name: 'arun', age: 22, course: 'python', mark: 85 }
 
 // -------------------------
 
-var stud_1 = { name : 'arun' , age : 22 }
-var details = { course : 'python' , mark : 85 }
-var details_1 = { course : 'python' , mark : 85  , name : 'najad'}
+var stud_1 = { name: 'arun', age: 22 }
+var details = { course: 'python', mark: 85 }
+var details_1 = { course: 'python', mark: 85, name: 'najad' }
 
 console.log()
-var adding_1 = Object.assign({} , stud_1 , details_1)
+var adding_1 = Object.assign({}, stud_1, details_1)
 console.log(stud_1)       // output : { name: 'arun', age: 22 }
 console.log(details_1)    // output : { course: 'python', mark: 85, name: 'najad' }
 console.log(adding_1)     // output : { name: 'najad', age: 22, course: 'python', mark: 85 }
 
 // Object.freeze(stud_1)   // output :   TypeError: Cannot add property course, object is not extensible
-var adding_1 = Object.assign(stud_1 , details_1)
+var adding_1 = Object.assign(stud_1, details_1)
 console.log()
 console.log(stud_1)       // output : { name: 'najad', age: 22, course: 'python', mark: 85 }
 console.log(details_1)    // output : { course: 'python', mark: 85, name: 'najad' }
@@ -734,7 +734,7 @@ console.log(adding_1)     // output : { name: 'arun', age: 22, course: 'python',
 
 // --------------------------------------------------------------------------------------------------------
 console.log()
-var stud_1 = { name : 'arun' , age : 22 }
+var stud_1 = { name: 'arun', age: 22 }
 
 Object.freeze(stud_1)
 
@@ -742,13 +742,13 @@ stud_1.age = 25
 stud_1.name = 'najad'
 console.log(stud_1)     // output : { name: 'arun', age: 22 }   ==> no changes
 
-var stud_1 = { name : 'najad' , age : 25 }
+var stud_1 = { name: 'najad', age: 25 }
 console.log(stud_1)    // output : { name: 'najad', age: 25 }
 
 // -----------------------------------------------------------------
 
 console.log()
-var stud_1 = { name : 'arun' , age : 22 }
+var stud_1 = { name: 'arun', age: 22 }
 
 Object.seal(stud_1)
 
@@ -761,10 +761,10 @@ console.log(stud_1)     // output : { name: 'najad', age: 25 }   ==> no adding ,
 
 // -----------------------------------------------------------------------
 console.log()
-var stud_1 = { name : 'arun' , age : 22 }
+var stud_1 = { name: 'arun', age: 22 }
 
-console.log(Object.hasOwn(stud_1 , 'name'))   // output : true
-console.log(Object.hasOwn(stud_1 , 'email'))  // output : false
+console.log(Object.hasOwn(stud_1, 'name'))   // output : true
+console.log(Object.hasOwn(stud_1, 'email'))  // output : false
 // ------------------------
 console.log(Object.getOwnPropertyNames(stud_1))   // output : [ 'name', 'age' ]
 // ------------------------
@@ -772,7 +772,7 @@ console.log(stud_1.propertyIsEnumerable('name'))   // output : true
 console.log(stud_1.propertyIsEnumerable('email'))   // output : false
 // -----------------------
 
-console.log(Object.getOwnPropertyDescriptors(stud_1))   
+console.log(Object.getOwnPropertyDescriptors(stud_1))
 /* output : {
   name: {
     value: 'arun',
@@ -785,16 +785,16 @@ console.log(Object.getOwnPropertyDescriptors(stud_1))
 
 // ---------------------------
 
-var stud_2 = { }
+var stud_2 = {}
 
-Object.defineProperties (stud_2 , {
+Object.defineProperties(stud_2, {
     name: {
-    value: 'najad',
-    writable: true,
-    enumerable: true,
-    configurable: true
-  },
-  age: { value: 22, writable: true, enumerable: true, configurable: true }
+        value: 'najad',
+        writable: true,
+        enumerable: true,
+        configurable: true
+    },
+    age: { value: 22, writable: true, enumerable: true, configurable: true }
 })
 
 console.log(stud_2)    // output : { name: 'najad', age: 22 }
@@ -803,8 +803,8 @@ console.log(stud_2)    // output : { name: 'najad', age: 22 }
 
 Object.preventExtensions(stud_2)
 
-stud_2.age =25
-stud_2.course ='python'
+stud_2.age = 25
+stud_2.course = 'python'
 
 console.log(stud_2)   // output : { name: 'najad', age: 25 }
 
@@ -819,14 +819,14 @@ console.log(Object.isExtensible(stud_2))    // output : false
 // ----------------------------------------------------------------------
 
 var stud_2 = [
-    { name : 'najad' , grade : 'C'}  ,
-    { name : 'arun' , grade : 'B'} ,
-    { name : 'meera' , grade : 'A'} ,
-    { name : 'anu' , grade : 'B'} ,
-    { name : 'rahul' , grade : 'A'} 
+    { name: 'najad', grade: 'C' },
+    { name: 'arun', grade: 'B' },
+    { name: 'meera', grade: 'A' },
+    { name: 'anu', grade: 'B' },
+    { name: 'rahul', grade: 'A' }
 ]
 
-var reslt = Object.groupBy (stud_2 , stud_2 => stud_2.grade) 
+var reslt = Object.groupBy(stud_2, stud_2 => stud_2.grade)
 console.log(reslt)
 
 /* output :
@@ -840,32 +840,66 @@ console.log(reslt)
 
 // ========================================================================================
 
-var a =["najad" , "aju" , "richu" , "shahal"]
+var a = ["najad", "aju", "", "shahal"]
 
-var [b,d,e,f,g] = a
+var [b, d, e, f, g] = a
 
-console.log(b)
-console.log(d)
-console.log(e)
-console.log(f)
-console.log(g)
+console.log(b)   // output :najad
+console.log(d)   // output :aju
+console.log(e)   // output :richu
+console.log(f)   // output :shahal
+console.log(g)   // output :undefined
 
 // ----------------------------------------------------
 
 
-var name_3 = {name : 'najad' , age : 27 , course : 'python'} ;
+var name_3 = { name: 'najad', age: 27, course: 'python' };
 
-var {name,age,course} = name_3
+var { name, age, course } = name_3
 
 console.log()
-console.log(name)
-console.log(age)
-console.log(course)
-// console.log(f)
-// console.log(g)
+console.log(name)     // output :najad
+console.log(age)     // output :  27
+console.log(course)   // output : python
+
+// -----------------------------------------
+var a = ["najad", "aju", "richu", "shahal"]
+var b = ["najad", "aju", "richu", "shahal"]
+
+var d = [...a, ...b]
+console.log(d)      // output : [ 'najad', 'aju', 'richu', 'shahal', 'najad', 'aju', 'richu', 'shahal' ]
+
+var e = [a + b]
+console.log(e)    // output :  [ 'najad,aju,richu,shahalnajad,aju,richu,shahal' ]
+
+
+var f = a + b
+console.log(f)     // output :  najad,aju,richu,shahalnajad,aju,richu,shahal
+
+
+var g = [...a, 10, 20]
+console.log(g)     // output :  [ 'najad', 'aju', 'richu', 'shahal', 10, 20 ]
+
+
+var name_3 = { name: 'najad', age: 27, course: 'python' };
+var name_4 = { ...name_3, place: "nallalm" };
+console.log(name_4)    // output :  { name: 'najad', age: 27, course: 'python', place: 'nallalm' }
+
+// --------
+
+function add_3(...num) {
+    sum = 0
+    for (var n of num) {
+        sum += n
+    }
+    return sum
+}
+ 
+console.log(add_3(10,20,30))       // output : 60
+console.log(add_3(10,20,30,40))    // output : 100
+console.log(add_3(10,20,30,40,50)) // output : 150
 
 
 
 
-
-
+// ---------------------------------------------------
