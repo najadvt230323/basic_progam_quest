@@ -17,6 +17,23 @@
     </div>
 
     <script>
+        var numbar = document.getElementById("num");
+        var numbar_add = document.getElementById("num_+");
+        var numbar_sub = document.getElementById("num_-");
+        var reset_1 = document.getElementById("reset");
+
+        numbar_add.addEventListener('click', function () {
+            numbar.textContent = Number(numbar.textContent) + 1
+            console.log(numbar.textContent)
+        })
+        numbar_sub.addEventListener('click', function () {
+            numbar.textContent = Number(numbar.textContent) - 1
+            console.log(numbar.textContent)
+        })
+        reset_1.addEventListener('click', function () {
+            numbar.textContent = 0
+            console.log(numbar.textContent)
+        })
 
     </script>
 </body>
