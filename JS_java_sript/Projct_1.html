@@ -51,6 +51,7 @@
     <script>
         var number_1 = "0"
         var number_2 = "0"
+        var calc = 0
         var box_1 = document.getElementById("box");
         var btn_1 = document.getElementById("num_1");
         var btn_2 = document.getElementById("num_2");
@@ -72,8 +73,9 @@
         var btn_reset = document.getElementById("num_reset");
 
         btn_1.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "1"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "1"
@@ -82,8 +84,9 @@
         })
 
         btn_2.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "2"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "2"
@@ -92,8 +95,9 @@
         })
 
         btn_3.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "3"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "3"
@@ -102,8 +106,9 @@
         })
 
         btn_4.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "4"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "4"
@@ -112,8 +117,9 @@
         })
 
         btn_5.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "5"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "5"
@@ -122,8 +128,9 @@
         })
 
         btn_6.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "6"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "6"
@@ -132,8 +139,9 @@
         })
 
         btn_7.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "7"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "7"
@@ -142,8 +150,9 @@
         })
 
         btn_8.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "8"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "8"
@@ -152,8 +161,9 @@
         })
 
         btn_9.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "9"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "9"
@@ -162,8 +172,9 @@
         })
 
         btn_0.addEventListener('click', function () {
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "0"
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "0"
@@ -173,8 +184,9 @@
 
         btn_dot.addEventListener('click', function () {
 
-            if (box_1.textContent == '0') {
+            if (box_1.textContent == '0' || calc == 1) {
                 box_1.textContent = "0."
+                calc = 0
             }
             else {
                 box_1.textContent = box_1.textContent + "."
@@ -195,24 +207,31 @@
                 box_1.textContent = box_1.textContent.slice(0, -1)
 
             }
+            calc = 0
         })
         btn_reset.addEventListener('click', function () {
             box_1.textContent = "0"
-            var number_1 = "0"
-            var number_2 = "0"
+            number_1 = "0"
+            number_2 = "0"
+            calc = 0
         })
 
         btn_add.addEventListener('click', function () {
-            // number_1 = box_1.textContent
+            number_1 = box_1.textContent
             if (number_1 == "0") {
-                var number_1 = box_1.textContent
-                box_1.textContent = "0"
 
             }
             else {
-                box_1.textContent = String (Number(number_1) + Number(box_1.textContent))
-
+                number_2 = String(Number(number_1) + Number(number_2))
+                box_1.textContent = number_2
+                calc = 1
             }
+        })
+
+        btn_sub.addEventListener('click', function () {
+            number_1 = box_1.textContent
+
+            
         })
 
 
