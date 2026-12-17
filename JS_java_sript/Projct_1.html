@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+
+<body>
+    <div style="text-align: center;">
+        <div style="height: 400px; width: 350px; padding: 4px; border: solid;">
+            <table border="solid">
+                <th colspan="4">
+                    <textarea name="" id="box" style="text-align: end;">0</textarea>
+                </th>
+
+                <tr>
+                    <td id="num_7">7</td>
+                    <td id="num_8">8</td>
+                    <td id="num_9">9</td>
+                    <td id="num_del">Del</td>
+                </tr>
+                <tr>
+                    <td id="num_4">4</td>
+                    <td id="num_5">5</td>
+                    <td id="num_6">6</td>
+                    <td id="num_+">+</td>
+                </tr>
+                <tr>
+                    <td id="num_1">1</td>
+                    <td id="num_2">2</td>
+                    <td id="num_3">3</td>
+                    <td id="num_-">-</td>
+                </tr>
+                <tr>
+                    <td id="num_.">.</td>
+                    <td id="num_0">0</td>
+                    <td id="num_/">/</td>
+                    <td id="num_*">*</td>
+                </tr>
+                <tr>
+                    <td colspan="2" id="num_reset">Reset</td>
+                    <td colspan="2" id="num_=">=</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+    <script>
+        var number_1 = "0"
+        var number_2 = "0"
+        var box_1 = document.getElementById("box");
+        var btn_1 = document.getElementById("num_1");
+        var btn_2 = document.getElementById("num_2");
+        var btn_3 = document.getElementById("num_3");
+        var btn_4 = document.getElementById("num_4");
+        var btn_5 = document.getElementById("num_5");
+        var btn_6 = document.getElementById("num_6");
+        var btn_7 = document.getElementById("num_7");
+        var btn_8 = document.getElementById("num_8");
+        var btn_9 = document.getElementById("num_9");
+        var btn_0 = document.getElementById("num_0");
+        var btn_dot = document.getElementById("num_.");
+        var btn_add = document.getElementById("num_+");
+        var btn_sub = document.getElementById("num_-");
+        var btn_mul = document.getElementById("num_*");
+        var btn_div = document.getElementById("num_/");
+        var btn_eql = document.getElementById("num_=");
+        var btn_del = document.getElementById("num_del");
+        var btn_reset = document.getElementById("num_reset");
+
+        btn_1.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "1"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "1"
+
+            }
+        })
+
+        btn_2.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "2"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "2"
+
+            }
+        })
+
+        btn_3.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "3"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "3"
+
+            }
+        })
+
+        btn_4.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "4"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "4"
+
+            }
+        })
+
+        btn_5.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "5"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "5"
+
+            }
+        })
+
+        btn_6.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "6"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "6"
+
+            }
+        })
+
+        btn_7.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "7"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "7"
+
+            }
+        })
+
+        btn_8.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "8"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "8"
+
+            }
+        })
+
+        btn_9.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "9"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "9"
+
+            }
+        })
+
+        btn_0.addEventListener('click', function () {
+            if (box_1.textContent == '0') {
+                box_1.textContent = "0"
+            }
+            else {
+                box_1.textContent = box_1.textContent + "0"
+
+            }
+        })
+
+        btn_dot.addEventListener('click', function () {
+
+            if (box_1.textContent == '0') {
+                box_1.textContent = "0."
+            }
+            else {
+                box_1.textContent = box_1.textContent + "."
+
+            }
+        })
+
+        btn_del.addEventListener('click', function () {
+
+            if (box_1.textContent == '0') {
+                box_1.textContent = "0"
+            }
+            else if (box_1.textContent.length == 1) {
+                box_1.textContent = "0"
+
+            }
+            else {
+                box_1.textContent = box_1.textContent.slice(0, -1)
+
+            }
+        })
+        btn_reset.addEventListener('click', function () {
+            box_1.textContent = "0"
+            var number_1 = "0"
+            var number_2 = "0"
+        })
+
+        btn_add.addEventListener('click', function () {
+            // number_1 = box_1.textContent
+            if (number_1 == "0") {
+                var number_1 = box_1.textContent
+                box_1.textContent = "0"
+
+            }
+            else {
+                box_1.textContent = String (Number(number_1) + Number(box_1.textContent))
+
+            }
+        })
+
+
+    </script>
+</body>
+
+</html>
