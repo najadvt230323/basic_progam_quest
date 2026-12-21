@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+
+<body>
+
+    <div>
+        <table border="1">
+            <tr>
+                <td colspan="4">
+                    <textarea id="box" readonly>0</textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td id="num_7">7</td>
+                <td id="num_8">8</td>
+                <td id="num_9">9</td>
+                <td id="num_del">Del</td>
+            </tr>
+
+            <tr>
+                <td id="num_4">4</td>
+                <td id="num_5">5</td>
+                <td id="num_6">6</td>
+                <td id="num_+">+</td>
+            </tr>
+
+            <tr>
+                <td id="num_1">1</td>
+                <td id="num_2">2</td>
+                <td id="num_3">3</td>
+                <td id="num_-">-</td>
+            </tr>
+
+            <tr>
+                <td id="num_.">.</td>
+                <td id="num_0">0</td>
+                <td id="num_/">/</td>
+                <td id="num_*">*</td>
+            </tr>
+
+            <tr>
+                <td colspan="2" id="num_reset">Reset</td>
+                <td colspan="2" id="num_=">=</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+
+        var number_1 = "0";
+        var number_2 = "0";
+        var opr = "";
+        var calc = 0;
+
+        var box_1 = document.getElementById("box");
+
+        // Number buttons
+
+        var numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+        numbers.forEach(function (num) {
+
+            document.getElementById("num_" + num)
+                .addEventListener("click", function () {
+
+                    if (box_1.value == "0" || calc == 1) {
+                        box_1.value = num;
+                        calc = 0;
+                    }
+                    else {
+                        box_1.value = box_1.value + num;
+                    }
+
+                });
+
+        });
+
+        // Decimal button
+
+        document.getElementById("num_.")
+            .addEventListener("click", function () {
+
+                if (calc == 1) {
+                    box_1.value = "0.";
+                    calc = 0;
+                }
+                else if (!box_1.value.includes(".")) {
+                    box_1.value = box_1.value + ".";
+                }
+
+            });
+
+        // Delete button
+
+        document.getElementById("num_del")
+            .addEventListener("click", function () {
+
+                if (box_1.value.length == 1) {
+                    box_1.value = "0";
+                }
+                else {
+                    box_1.value = box_1.value.slice(0, -1);
+                }
+
+                calc = 0;
+
+            });
+
+        // Reset button
+
+        document.getElementById("num_reset")
+            .addEventListener("click", function () {
+
+                box_1.value = "0";
+                number_1 = "0";
+                number_2 = "0";
+                opr = "";
+                calc = 0;
+
+            });
+
+        // Operator buttons
+
+        function operation(operator) {
+
+            if (opr != "" && calc == 0) {
+
+                calculate();
+
+            }
+            else {
+                number_1 = box_1.value;
+            }
+
+            opr = operator;
+            calc = 1;
+
+        }
+
+        // Addition
+
+        document.getElementById("num_+")
+            .addEventListener("click", function () {
+
+                operation("+");
+
+            });
+
+        // Subtraction
+
+        document.getElementById("num_-")
+            .addEventListener("click", function () {
+
+                operation("-");
+
+            });
+
+        // Multiplication
+
+        document.getElementById("num_*")
+            .addEventListener("click", function () {
+
+                operation("*");
+
+            });
+
+        // Division
+
+        document.getElementById("num_/")
+            .addEventListener("click", function () {
+
+                operation("/");
+
+            });
+
+        // Equal button
+
+        document.getElementById("num_=")
+            .addEventListener("click", function () {
+
+                if (opr != "") {
+                    calculate();
+                    opr = "";
+                    calc = 1;
+                }
+
+            });
+
+        // Calculation function
+
+        function calculate() {
+
+            number_2 = box_1.value;
+
+            var result = 0;
+
+            if (opr == "+") {
+                result = Number(number_1) + Number(number_2);
+            }
+            else if (opr == "-") {
+                result = Number(number_1) - Number(number_2);
+            }
+            else if (opr == "*") {
+                result = Number(number_1) * Number(number_2);
+            }
+            else if (opr == "/") {
+
+                if (Number(number_2) == 0) {
+                    box_1.value = "Cannot divide by zero";
+                    number_1 = "0";
+                    number_2 = "0";
+                    opr = "";
+                    calc = 1;
+                    return;
+                }
+
+                result = Number(number_1) / Number(number_2);
+
+            }
+
+            box_1.value = String(result);
+            number_1 = String(result);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

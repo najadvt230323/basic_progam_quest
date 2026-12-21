@@ -219,8 +219,9 @@
 
         btn_add.addEventListener('click', function () {
             // number_1 = box_1.textContent
-            if (number_1 == "0") {
-                number_1 = box_1.textContent 
+            if (number_1 == "0"  || opr == '-') {
+                number_1 = box_1.textContent
+                number_2='0'
                 opr = '+'
                 calc = 1
             }
@@ -228,7 +229,25 @@
                 number_2 = box_1.textContent
                 opr = '+'
                 calc = 1
-                box_1.textContent = String ( Number (number_1) + Number (number_2))
+                box_1.textContent = String(Number(number_1) + Number(number_2))
+                number_1 = box_1.textContent
+            }
+
+        })
+        btn_sub.addEventListener('click', function () {
+            // number_1 = box_1.textContent
+            if (number_1 == "0" || opr == '+') {
+                number_1 = box_1.textContent
+                number_2 = '0'
+                opr = '-'
+                calc = 1
+            }
+            else {
+                number_2 = box_1.textContent
+                opr = '-'
+                calc = 1
+                box_1.textContent = String(Number(number_1) - Number(number_2))
+                number_1 = box_1.textContent
             }
 
         })
