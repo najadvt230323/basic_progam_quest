@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8edf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            width: 320px;
+            background-color: #202938;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #box {
+            width: 100%;
+            height: 70px;
+            box-sizing: border-box;
+            background-color: #111827;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 28px;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 15px;
+            resize: none;
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 8px;
+        }
+
+        td {
+            background-color: #374151;
+            color: white;
+            text-align: center;
+            height: 55px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        td:hover {
+            background-color: #526078;
+        }
+
+        .operator {
+            background-color: #f59e0b;
+        }
+
+        .operator:hover {
+            background-color: #d97706;
+        }
+
+        .delete {
+            background-color: #ef4444;
+        }
+
+        .delete:hover {
+            background-color: #dc2626;
+        }
+
+        .reset {
+            background-color: #64748b;
+        }
+
+        .equal {
+            background-color: #10b981;
+        }
+
+        .equal:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Calculator</h2>
+
+        <textarea id="box" readonly>0</textarea>
+
+        <table>
+
+            <tr>
+                <td id="num_7">7</td>
+                <td id="num_8">8</td>
+                <td id="num_9">9</td>
+                <td id="num_del" class="delete">Del</td>
+            </tr>
+
+            <tr>
+                <td id="num_4">4</td>
+                <td id="num_5">5</td>
+                <td id="num_6">6</td>
+                <td id="num_+" class="operator">+</td>
+            </tr>
+
+            <tr>
+                <td id="num_1">1</td>
+                <td id="num_2">2</td>
+                <td id="num_3">3</td>
+                <td id="num_-" class="operator">-</td>
+            </tr>
+
+            <tr>
+                <td id="num_.">.</td>
+                <td id="num_0">0</td>
+                <td id="num_/" class="operator">/</td>
+                <td id="num_*" class="operator">*</td>
+            </tr>
+
+            <tr>
+                <td colspan="2" id="num_reset" class="reset">
+                    Reset
+                </td>
+
+                <td colspan="2" id="num_=" class="equal">
+                    =
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        var number_1 = "0";
+        var number_2 = "0";
+        var opr = "";
+        var calc = 0;
+
+        var box_1 = document.getElementById("box");
+
+        // Number buttons
+
+        var numbers = [
+            "0", "1", "2", "3", "4",
+            "5", "6", "7", "8", "9"
+        ];
+
+        numbers.forEach(function (num) {
+
+            document.getElementById("num_" + num)
+                .addEventListener("click", function () {
+
+                    if (box_1.value == "0" || calc == 1) {
+
+                        box_1.value = num;
+                        calc = 0;
+
+                    }
+                    else {
+
+                        box_1.value = box_1.value + num;
+
+                    }
+
+                });
+
+        });
+
+        // Decimal button
+
+        document.getElementById("num_.")
+            .addEventListener("click", function () {
+
+                if (calc == 1) {
+
+                    box_1.value = "0.";
+                    calc = 0;
+
+                }
+                else if (!box_1.value.includes(".")) {
+
+                    box_1.value = box_1.value + ".";
+
+                }
+
+            });
+
+        // Delete button
+
+        document.getElementById("num_del")
+            .addEventListener("click", function () {
+
+                if (calc == 1) {
+                    return;
+                }
+
+                if (box_1.value.length == 1) {
+
+                    box_1.value = "0";
+
+                }
+                else {
+
+                    box_1.value =
+                        box_1.value.slice(0, -1);
+
+                }
+
+            });
+
+        // Reset button
+
+        document.getElementById("num_reset")
+            .addEventListener("click", function () {
+
+                box_1.value = "0";
+
+                number_1 = "0";
+                number_2 = "0";
+                opr = "";
+                calc = 0;
+
+            });
+
+        // Operation function
+
+        function operation(operator) {
+
+            if (opr != "" && calc == 0) {
+
+                calculate();
+
+            }
+            else {
+
+                number_1 = box_1.value;
+
+            }
+
+            opr = operator;
+            calc = 1;
+
+        }
+
+        // Addition
+
+        document.getElementById("num_+")
+            .addEventListener("click", function () {
+
+                operation("+");
+
+            });
+
+        // Subtraction
+
+        document.getElementById("num_-")
+            .addEventListener("click", function () {
+
+                operation("-");
+
+            });
+
+        // Multiplication
+
+        document.getElementById("num_*")
+            .addEventListener("click", function () {
+
+                operation("*");
+
+            });
+
+        // Division
+
+        document.getElementById("num_/")
+            .addEventListener("click", function () {
+
+                operation("/");
+
+            });
+
+        // Equal button
+
+        document.getElementById("num_=")
+            .addEventListener("click", function () {
+
+                if (opr != "" && calc == 0) {
+
+                    calculate();
+
+                    opr = "";
+                    calc = 1;
+
+                }
+
+            });
+
+        // Calculation function
+
+        function calculate() {
+
+            number_2 = box_1.value;
+
+            var result = 0;
+
+            if (opr == "+") {
+
+                result =
+                    Number(number_1) + Number(number_2);
+
+            }
+            else if (opr == "-") {
+
+                result =
+                    Number(number_1) - Number(number_2);
+
+            }
+            else if (opr == "*") {
+
+                result =
+                    Number(number_1) * Number(number_2);
+
+            }
+            else if (opr == "/") {
+
+                if (Number(number_2) == 0) {
+
+                    box_1.value = "Cannot divide by zero";
+
+                    number_1 = "0";
+                    number_2 = "0";
+                    opr = "";
+                    calc = 1;
+
+                    return;
+
+                }
+
+                result =
+                    Number(number_1) / Number(number_2);
+
+            }
+
+            box_1.value = String(result);
+
+            number_1 = String(result);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
