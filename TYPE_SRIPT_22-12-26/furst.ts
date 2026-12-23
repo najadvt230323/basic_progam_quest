@@ -17,3 +17,8 @@ let students : [] = []
 
 let student : [string,number] = ['sree',2]
 
+
+
+
+
+
